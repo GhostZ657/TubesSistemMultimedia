@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { -webkit-tap-highlight-color: transparent; }
+  body { @apply bg-[#eceffa] font-sans text-ink antialiased; }
+  :focus-visible { outline: 3px solid #0b57d0; outline-offset: 2px; border-radius: 10px; }
+  button { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+}
+
+@keyframes sos { 0% { transform: scale(.92); opacity: .55; } 100% { transform: scale(1.55); opacity: 0; } }
+@keyframes pop { 0% { transform: scale(.6); opacity: 0; } 70% { transform: scale(1.08); } 100% { transform: scale(1); opacity: 1; } }
+@keyframes sheet { from { transform: translateY(18px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes toast { from { transform: translate(-50%, 12px); opacity: 0; } to { transform: translate(-50%, 0); opacity: 1; } }
+
+.animate-sos { animation: sos 2.4s ease-out infinite; }
+.animate-sos-slow { animation: sos 2.4s ease-out .8s infinite; }
+.animate-pop { animation: pop .45s ease-out both; }
+.animate-sheet { animation: sheet .22s ease-out both; }
+.animate-toast { animation: toast .2s ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+/* Leaflet + Tailwind preflight: cegah ubin peta mengecil dan penanda berkotak putih */
+.leaflet-container { font-family: inherit; }
+.leaflet-container img.leaflet-tile,
+.leaflet-container .leaflet-marker-icon,
+.leaflet-container .leaflet-marker-shadow { max-width: none !important; max-height: none !important; }
+.ks-pin { background: none; border: none; }
